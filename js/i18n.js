@@ -1,41 +1,364 @@
 /* Italiano / English — tutti i testi dell’interfaccia */
-const UI={
-it:{title:'Advent of Code',lnkDay:'Testo originale · giorno {0}',lnkSite:'adventofcode.com',lnkStart:'Inizio · giorno 1',lnkTitle:'Documentazione Advent of Code',ready:'Pronto',devb:'In sviluppo',opens:'Apre tra',cdd:'giorni',cdh:'ore',cdm:'min',cds:'sec',nextday:'Prossimo giorno',waitT:'Non è ancora il momento!',devT:'Ci stiamo lavorando!',devS:'Il puzzle è già uscito: lo stiamo preparando, torna presto.',waitS:'Si apre {0} a mezzanotte.',lastready:'Vai al giorno {0} (ultimo pronto)',prevd:'Giorno precedente',nextd:'Giorno successivo',lgR:'Pronto',lgD:'In sviluppo',lgW:'Chiuso',swipe:'Scorri o usa ← → per cambiare giorno',pick:'Tocca un giorno · {0} pronti, {1} in arrivo',legend:'🎅 I giorni con il velo di neve non sono ancora pronti',tree:'🏠 Home',start:'⏮ Giorno 1',day:'Giorno',orig:'Puzzle originali in stile Advent of Code.',yourdata:'I tuoi dati',fillhint:'Compila i campi: il risultato si aggiorna da solo.',reload:'🎲 Ricarica l’esempio',adv:'Modalità avanzata: scrivi o incolla il testo',apply:'▶ Applica testo',p1:'Parte 1',p2:'Parte 2',bad:'Input non valido',ho:'Ho ho ho!',ok:'Va bene 🎁',remove:'Rimuovi',v1:'🟡 i 3 carichi più pesanti',cBoth:'Valide per entrambe',cO1:'Solo regole 1',cO2:'Solo regole 2',cNone:'Cattive',cOk:'Bilanciate',cBad:'Con errori',cInc:'Incomplete',cRead:'Misura',cAvg3:'Media mobile di 3',axH:'ora',axSnow:'neve',axStep:'passo',axFreq:'frequenza',axSec:'secondi',hHist:'📊 Quante colline per ogni altezza',result:'Il risultato',draw:'Guarda il disegno',backready:'← Torna ai giorni pronti',
- lock:'🔒 Giorno {0}: si sblocca tra {1} giorni ({0} dicembre {2}) 🎅',lock1:'🔒 Giorno {0}: si sblocca domani ({0} dicembre {1}) 🎅',dev:'🛠 Giorno {0}: è già il suo momento, ma è ancora in sviluppo! ✨',
- v2:'🟢 partenza · 🔴 arrivo · ⭕ primo punto ripassato',v3:'🟡 buona P2 · 🟢 buona P1 · 🔴 cattiva',v4:'🟡 contenuto · 🟢 sovrapposto',v5:'Percorso (3,1): ⛷ libero · 💥 abete colpito',v6:'🟢 coppia · 🟡 terna',v8:'❄ andamento della neve',v10:'🔔 frequenza passo dopo passo (ripetuta: {0})',v11:'km percorsi dopo {0} s'},
-en:{title:'Advent of Code',lnkDay:'Original text · day {0}',lnkSite:'adventofcode.com',lnkStart:'Start · day 1',lnkTitle:'Advent of Code documentation',ready:'Ready',devb:'In development',opens:'Opens in',cdd:'days',cdh:'hours',cdm:'min',cds:'sec',nextday:'Next day',waitT:'Not time yet!',devT:'We are working on it!',devS:'The puzzle is already out: we are preparing it, come back soon.',waitS:'Opens {0} at midnight.',lastready:'Go to day {0} (latest ready)',prevd:'Previous day',nextd:'Next day',lgR:'Ready',lgD:'In development',lgW:'Locked',swipe:'Swipe or use ← → to change day',pick:'Tap a day · {0} ready, {1} coming soon',legend:'🎅 Days under a veil of snow are not ready yet',tree:'🏠 Home',start:'⏮ Day 1',day:'Day',orig:'Original puzzles in the style of Advent of Code.',yourdata:'Your data',fillhint:'Fill in the fields: the result updates by itself.',reload:'🎲 Reload the example',adv:'Advanced mode: type or paste text',apply:'▶ Apply text',p1:'Part 1',p2:'Part 2',bad:'Invalid input',ho:'Ho ho ho!',ok:'Got it 🎁',remove:'Remove',v1:'🟡 the 3 heaviest loads',cBoth:'Nice by both',cO1:'Rules 1 only',cO2:'Rules 2 only',cNone:'Naughty',cOk:'Balanced',cBad:'With errors',cInc:'Incomplete',cRead:'Reading',cAvg3:'3-reading moving average',axH:'hour',axSnow:'snow',axStep:'step',axFreq:'frequency',axSec:'seconds',hHist:'📊 Hills per height',result:'The result',draw:'See the picture',backready:'← Back to the ready days',
- lock:'🔒 Day {0}: unlocks in {1} days (December {0}, {2}) 🎅',lock1:'🔒 Day {0}: unlocks tomorrow (December {0}, {1}) 🎅',dev:'🛠 Day {0}: its time has come, but it is still in development! ✨',
- v2:'🟢 start · 🔴 end · ⭕ first point revisited',v3:'🟡 nice P2 · 🟢 nice P1 · 🔴 naughty',v4:'🟡 contained · 🟢 overlapping',v5:'Path (3,1): ⛷ free · 💥 fir hit',v6:'🟢 pair · 🟡 triple',v8:'❄ snow depth trend',v10:'🔔 frequency step by step (repeated: {0})',v11:'km covered after {0} s'}};
-const DAYEN={
-1:{t:'Reindeer loads',d:'Each group (separated by a blank line) is one reindeer’s load. <b>P1:</b> the heaviest load. <b>P2:</b> the sum of the 3 heaviest.'},
-2:{t:'The sleigh skids',d:'Instructions like <code>R5</code> (R/E, L/W, U/N, D/S). <b>P1:</b> final Manhattan distance. <b>P2:</b> distance of the first point visited twice.'},
-3:{t:'Nice and naughty words',d:'<b>P1:</b> "nice" if it has ≥3 vowels, a double letter and none of <i>ab, cd, pq, xy</i>. <b>P2:</b> nice if it has a pair of letters appearing twice and a letter repeated with one letter between.'},
-4:{t:'Overlapping shifts',d:'Each row: two elf shifts <code>a-b,c-d</code>. <b>P1:</b> pairs where one shift fully contains the other. <b>P2:</b> pairs that overlap.'},
-5:{t:'Slalom through the firs',d:'Map repeating endlessly to the right: <code>#</code> is a fir. <b>P1:</b> firs hit with slope (3,1). <b>P2:</b> product of the counts for (1,1) (3,1) (5,1) (7,1) (1,2).'},
-6:{t:'The gift budget',d:'Find the numbers that add up to <b>50</b>. <b>P1:</b> product of the two. <b>P2:</b> product of the three.'},
-7:{t:'Gift-box brackets',d:'Rows of <code>()[]{}</code>. <b>P1:</b> balanced rows. <b>P2:</b> among incomplete rows (no errors), the median number of missing brackets.'},
-8:{t:'Rising snow',d:'Snow depth every hour. <b>P1:</b> how many times it exceeds the previous reading. <b>P2:</b> the same on sliding sums of 3 readings.'},
-9:{t:'Gift hills',d:'Height map (0-9). A <i>low point</i> is lower than its 4 neighbours. <b>P1:</b> how many there are. <b>P2:</b> sum of (height+1).'},
-10:{t:'Jingle-bell frequency',d:'Changes like <code>+3</code>, <code>-2</code>… <b>P1:</b> final frequency starting from 0. <b>P2:</b> first frequency reached twice (the list repeats).'},
-11:{t:'The reindeer race',d:'First line: duration in seconds. Then <code>Name speed run rest</code>. <b>P1:</b> distance of the winner. <b>P2:</b> winner’s points if the leader gets 1 point every second.'}};
-const FORM_EN={'+ Aggiungi un carico':'+ Add a load','Carico':'Load','+ Aggiungi una renna':'+ Add a reindeer','Carichi (separati da virgola)':'Loads (comma separated)','+ Aggiungi un movimento':'+ Add a move','Direzione':'Direction','➡ Destra':'➡ Right','⬅ Sinistra':'⬅ Left','⬆ Su':'⬆ Up','⬇ Giù':'⬇ Down','Passi':'Steps','+ Aggiungi una parola':'+ Add a word','Parola':'Word','es. regalo':'e.g. gift','+ Aggiungi una coppia di turni':'+ Add a pair of shifts','Elfo A da':'Elf A from','a':'to','Elfo B da':'Elf B from','Tocca una casella per mettere o togliere un abete 🎄':'Tap a cell to add or remove a fir 🎄','+ Aggiungi un numero':'+ Add a number','Numero':'Number','+ Aggiungi una riga':'+ Add a row','Tocca le parentesi':'Tap the brackets','+ Aggiungi una misura':'+ Add a reading','Profondità neve':'Snow depth','Tocca un numero per cambiare l’altezza (0–9)':'Tap a number to change the height (0–9)','+ Aggiungi una variazione':'+ Add a change','Segno':'Sign','➕ Sale':'➕ Up','➖ Scende':'➖ Down','Di quanto':'By how much','Durata della gara (secondi)':'Race duration (seconds)','Nome':'Name','Velocità (km/s)':'Speed (km/s)','Secondi di corsa':'Seconds running','Secondi di riposo':'Seconds resting','+ riga':'+ row','− riga':'− row','+ colonna':'+ column','− colonna':'− column'};
-let LANG=(()=>{try{const s=localStorage.getItem('aoc-lang');if(s=='it'||s=='en')return s}catch(e){}return /^en/i.test(navigator.language||'')?'en':'it'})();
-const tr=(k,...a)=>{let s=UI[LANG][k]??UI.it[k]??k;a.forEach((v,i)=>s=s.split('{'+i+'}').join(v));return s};
-const fx=s=>LANG=='en'?(FORM_EN[s]??s):s;
-function lockMsg(n){const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),k=Math.round((new Date(YEAR,11,n)-t0)/864e5);return k>1?tr('lock',n,k,YEAR):k==1?tr('lock1',n,YEAR):tr('dev',n)}
-function setLang(l){LANG=l;try{localStorage.setItem('aoc-lang',l)}catch(e){}document.documentElement.lang=l;document.title=tr('title')+' '+YEAR;document.dispatchEvent(new Event('langchange'))}
+const UI = {
+  it: {
+    title: "Advent of Code",
+    lnkDay: "Testo originale · giorno {0}",
+    lnkSite: "adventofcode.com",
+    lnkStart: "Inizio · giorno 1",
+    lnkTitle: "Documentazione Advent of Code",
+    ready: "Pronto",
+    devb: "In sviluppo",
+    opens: "Apre tra",
+    cdd: "giorni",
+    cdh: "ore",
+    cdm: "min",
+    cds: "sec",
+    nextday: "Prossimo giorno",
+    waitT: "Non è ancora il momento!",
+    devT: "Ci stiamo lavorando!",
+    devS: "Il puzzle è già uscito: lo stiamo preparando, torna presto.",
+    waitS: "Si apre {0} a mezzanotte.",
+    lastready: "Vai al giorno {0} (ultimo pronto)",
+    prevd: "Giorno precedente",
+    nextd: "Giorno successivo",
+    lgR: "Pronto",
+    lgD: "In sviluppo",
+    lgW: "Chiuso",
+    swipe: "Scorri o usa ← → per cambiare giorno",
+    pick: "Tocca un giorno · {0} pronti, {1} in arrivo",
+    legend: "🎅 I giorni con il velo di neve non sono ancora pronti",
+    tree: "🏠 Home",
+    start: "⏮ Giorno 1",
+    day: "Giorno",
+    orig: "Puzzle originali in stile Advent of Code.",
+    yourdata: "I tuoi dati",
+    fillhint: "Compila i campi: il risultato si aggiorna da solo.",
+    reload: "🎲 Ricarica l’esempio",
+    adv: "Modalità avanzata: scrivi o incolla il testo",
+    apply: "▶ Applica testo",
+    p1: "Parte 1",
+    p2: "Parte 2",
+    bad: "Input non valido",
+    ho: "Ho ho ho!",
+    ok: "Va bene 🎁",
+    remove: "Rimuovi",
+    v1: "🟡 i 3 carichi più pesanti",
+    cBoth: "Valide per entrambe",
+    cO1: "Solo regole 1",
+    cO2: "Solo regole 2",
+    cNone: "Cattive",
+    cOk: "Bilanciate",
+    cBad: "Con errori",
+    cInc: "Incomplete",
+    cRead: "Misura",
+    cAvg3: "Media mobile di 3",
+    axH: "ora",
+    axSnow: "neve",
+    axStep: "passo",
+    axFreq: "frequenza",
+    axSec: "secondi",
+    hHist: "📊 Quante colline per ogni altezza",
+    result: "Il risultato",
+    draw: "Guarda il disegno",
+    backready: "← Torna ai giorni pronti",
+    lock: "🔒 Giorno {0}: si sblocca tra {1} giorni ({0} dicembre {2}) 🎅",
+    lock1: "🔒 Giorno {0}: si sblocca domani ({0} dicembre {1}) 🎅",
+    dev: "🛠 Giorno {0}: è già il suo momento, ma è ancora in sviluppo! ✨",
+    v2: "🟢 partenza · 🔴 arrivo · ⭕ primo punto ripassato",
+    v3: "🟡 buona P2 · 🟢 buona P1 · 🔴 cattiva",
+    v4: "🟡 contenuto · 🟢 sovrapposto",
+    v5: "Percorso (3,1): ⛷ libero · 💥 abete colpito",
+    v6: "🟢 coppia · 🟡 terna",
+    v8: "❄ andamento della neve",
+    v10: "🔔 frequenza passo dopo passo (ripetuta: {0})",
+    v11: "km percorsi dopo {0} s",
+  },
+  en: {
+    title: "Advent of Code",
+    lnkDay: "Original text · day {0}",
+    lnkSite: "adventofcode.com",
+    lnkStart: "Start · day 1",
+    lnkTitle: "Advent of Code documentation",
+    ready: "Ready",
+    devb: "In development",
+    opens: "Opens in",
+    cdd: "days",
+    cdh: "hours",
+    cdm: "min",
+    cds: "sec",
+    nextday: "Next day",
+    waitT: "Not time yet!",
+    devT: "We are working on it!",
+    devS: "The puzzle is already out: we are preparing it, come back soon.",
+    waitS: "Opens {0} at midnight.",
+    lastready: "Go to day {0} (latest ready)",
+    prevd: "Previous day",
+    nextd: "Next day",
+    lgR: "Ready",
+    lgD: "In development",
+    lgW: "Locked",
+    swipe: "Swipe or use ← → to change day",
+    pick: "Tap a day · {0} ready, {1} coming soon",
+    legend: "🎅 Days under a veil of snow are not ready yet",
+    tree: "🏠 Home",
+    start: "⏮ Day 1",
+    day: "Day",
+    orig: "Original puzzles in the style of Advent of Code.",
+    yourdata: "Your data",
+    fillhint: "Fill in the fields: the result updates by itself.",
+    reload: "🎲 Reload the example",
+    adv: "Advanced mode: type or paste text",
+    apply: "▶ Apply text",
+    p1: "Part 1",
+    p2: "Part 2",
+    bad: "Invalid input",
+    ho: "Ho ho ho!",
+    ok: "Got it 🎁",
+    remove: "Remove",
+    v1: "🟡 the 3 heaviest loads",
+    cBoth: "Nice by both",
+    cO1: "Rules 1 only",
+    cO2: "Rules 2 only",
+    cNone: "Naughty",
+    cOk: "Balanced",
+    cBad: "With errors",
+    cInc: "Incomplete",
+    cRead: "Reading",
+    cAvg3: "3-reading moving average",
+    axH: "hour",
+    axSnow: "snow",
+    axStep: "step",
+    axFreq: "frequency",
+    axSec: "seconds",
+    hHist: "📊 Hills per height",
+    result: "The result",
+    draw: "See the picture",
+    backready: "← Back to the ready days",
+    lock: "🔒 Day {0}: unlocks in {1} days (December {0}, {2}) 🎅",
+    lock1: "🔒 Day {0}: unlocks tomorrow (December {0}, {1}) 🎅",
+    dev: "🛠 Day {0}: its time has come, but it is still in development! ✨",
+    v2: "🟢 start · 🔴 end · ⭕ first point revisited",
+    v3: "🟡 nice P2 · 🟢 nice P1 · 🔴 naughty",
+    v4: "🟡 contained · 🟢 overlapping",
+    v5: "Path (3,1): ⛷ free · 💥 fir hit",
+    v6: "🟢 pair · 🟡 triple",
+    v8: "❄ snow depth trend",
+    v10: "🔔 frequency step by step (repeated: {0})",
+    v11: "km covered after {0} s",
+  },
+};
+const DAYEN = {
+  1: {
+    t: "Reindeer loads",
+    d: "Each group (separated by a blank line) is one reindeer’s load. <b>P1:</b> the heaviest load. <b>P2:</b> the sum of the 3 heaviest.",
+  },
+  2: {
+    t: "The sleigh skids",
+    d: "Instructions like <code>R5</code> (R/E, L/W, U/N, D/S). <b>P1:</b> final Manhattan distance. <b>P2:</b> distance of the first point visited twice.",
+  },
+  3: {
+    t: "Nice and naughty words",
+    d: '<b>P1:</b> "nice" if it has ≥3 vowels, a double letter and none of <i>ab, cd, pq, xy</i>. <b>P2:</b> nice if it has a pair of letters appearing twice and a letter repeated with one letter between.',
+  },
+  4: {
+    t: "Overlapping shifts",
+    d: "Each row: two elf shifts <code>a-b,c-d</code>. <b>P1:</b> pairs where one shift fully contains the other. <b>P2:</b> pairs that overlap.",
+  },
+  5: {
+    t: "Slalom through the firs",
+    d: "Map repeating endlessly to the right: <code>#</code> is a fir. <b>P1:</b> firs hit with slope (3,1). <b>P2:</b> product of the counts for (1,1) (3,1) (5,1) (7,1) (1,2).",
+  },
+  6: {
+    t: "The gift budget",
+    d: "Find the numbers that add up to <b>50</b>. <b>P1:</b> product of the two. <b>P2:</b> product of the three.",
+  },
+  7: {
+    t: "Gift-box brackets",
+    d: "Rows of <code>()[]{}</code>. <b>P1:</b> balanced rows. <b>P2:</b> among incomplete rows (no errors), the median number of missing brackets.",
+  },
+  8: {
+    t: "Rising snow",
+    d: "Snow depth every hour. <b>P1:</b> how many times it exceeds the previous reading. <b>P2:</b> the same on sliding sums of 3 readings.",
+  },
+  9: {
+    t: "Gift hills",
+    d: "Height map (0-9). A <i>low point</i> is lower than its 4 neighbours. <b>P1:</b> how many there are. <b>P2:</b> sum of (height+1).",
+  },
+  10: {
+    t: "Jingle-bell frequency",
+    d: "Changes like <code>+3</code>, <code>-2</code>… <b>P1:</b> final frequency starting from 0. <b>P2:</b> first frequency reached twice (the list repeats).",
+  },
+  11: {
+    t: "The reindeer race",
+    d: "First line: duration in seconds. Then <code>Name speed run rest</code>. <b>P1:</b> distance of the winner. <b>P2:</b> winner’s points if the leader gets 1 point every second.",
+  },
+};
+const FORM_EN = {
+  "+ Aggiungi un carico": "+ Add a load",
+  Carico: "Load",
+  "+ Aggiungi una renna": "+ Add a reindeer",
+  "Carichi (separati da virgola)": "Loads (comma separated)",
+  "+ Aggiungi un movimento": "+ Add a move",
+  Direzione: "Direction",
+  "➡ Destra": "➡ Right",
+  "⬅ Sinistra": "⬅ Left",
+  "⬆ Su": "⬆ Up",
+  "⬇ Giù": "⬇ Down",
+  Passi: "Steps",
+  "+ Aggiungi una parola": "+ Add a word",
+  Parola: "Word",
+  "es. regalo": "e.g. gift",
+  "+ Aggiungi una coppia di turni": "+ Add a pair of shifts",
+  "Elfo A da": "Elf A from",
+  a: "to",
+  "Elfo B da": "Elf B from",
+  "Tocca una casella per mettere o togliere un abete 🎄":
+    "Tap a cell to add or remove a fir 🎄",
+  "+ Aggiungi un numero": "+ Add a number",
+  Numero: "Number",
+  "+ Aggiungi una riga": "+ Add a row",
+  "Tocca le parentesi": "Tap the brackets",
+  "+ Aggiungi una misura": "+ Add a reading",
+  "Profondità neve": "Snow depth",
+  "Tocca un numero per cambiare l’altezza (0–9)":
+    "Tap a number to change the height (0–9)",
+  "+ Aggiungi una variazione": "+ Add a change",
+  Segno: "Sign",
+  "➕ Sale": "➕ Up",
+  "➖ Scende": "➖ Down",
+  "Di quanto": "By how much",
+  "Durata della gara (secondi)": "Race duration (seconds)",
+  Nome: "Name",
+  "Velocità (km/s)": "Speed (km/s)",
+  "Secondi di corsa": "Seconds running",
+  "Secondi di riposo": "Seconds resting",
+  "+ riga": "+ row",
+  "− riga": "− row",
+  "+ colonna": "+ column",
+  "− colonna": "− column",
+};
+let LANG = (() => {
+  try {
+    const s = localStorage.getItem("aoc-lang");
+    if (s == "it" || s == "en") return s;
+  } catch (e) {}
+  return /^en/i.test(navigator.language || "") ? "en" : "it";
+})();
+const tr = (k, ...a) => {
+  let s = UI[LANG][k] ?? UI.it[k] ?? k;
+  a.forEach((v, i) => (s = s.split("{" + i + "}").join(v)));
+  return s;
+};
+const fx = (s) => (LANG == "en" ? (FORM_EN[s] ?? s) : s);
+function lockMsg(n) {
+  const now = new Date(),
+    t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()),
+    k = Math.round((new Date(YEAR, 11, n) - t0) / 864e5);
+  return k > 1
+    ? tr("lock", n, k, YEAR)
+    : k == 1
+      ? tr("lock1", n, YEAR)
+      : tr("dev", n);
+}
+function setLang(l) {
+  LANG = l;
+  try {
+    localStorage.setItem("aoc-lang", l);
+  } catch (e) {}
+  document.documentElement.lang = l;
+  document.title = tr("title") + " " + YEAR;
+  document.dispatchEvent(new Event("langchange"));
+}
 
 /* Aiuto per ogni giorno: [consiglio IT, EN, etichetta risultato 1 IT, EN, etichetta risultato 2 IT, EN] */
-const DAYHELP={
-1:['Per ogni renna aggiungi i suoi carichi, uno per casella (es. 1000, poi 2000).','For each reindeer add its loads, one per box (e.g. 1000, 2000).','Carico più pesante','Heaviest load','Somma dei 3 più pesanti','Sum of the 3 heaviest'],
-2:['Una riga per ogni movimento: scegli la direzione e quanti passi fa la slitta.','One row per move: choose the direction and how many steps the sleigh takes.','Distanza dalla partenza','Distance from the start','Distanza del primo punto ripassato','Distance of the first revisited point'],
-3:['Una riga per parola: scrivila nella casella.','One row per word: type it in the box.','Parole buone (regole 1)','Nice words (rules 1)','Parole buone (regole 2)','Nice words (rules 2)'],
-4:['Una riga per coppia di elfi: indica da che numero a che numero lavora ciascuno.','One row per pair of elves: enter the range each one works.','Turni contenuti','Contained shifts','Turni sovrapposti','Overlapping shifts'],
-5:['Disegna la mappa: tocca le caselle per mettere o togliere gli abeti.','Draw the map: tap the cells to add or remove firs.','Abeti colpiti (3,1)','Firs hit (3,1)','Prodotto di 5 pendenze','Product of 5 slopes'],
-6:['Una riga per ogni numero: cerchiamo quelli che sommano a 50.','One row per number: we look for those that add up to 50.','Prodotto della coppia','Pair product','Prodotto della terna','Triple product'],
-7:['Una riga per pacco: tocca le parentesi per scriverle, ⌫ per cancellare.','One row per box: tap the brackets to type them, ⌫ to delete.','Righe bilanciate','Balanced rows','Parentesi mancanti (mediana)','Missing brackets (median)'],
-8:['Una riga per ora: scrivi quanta neve misuri.','One row per hour: type the snow depth you measure.','Volte che la neve sale','Times the snow rises','Volte (somme di 3)','Times (sums of 3)'],
-9:['Tocca ogni numero per cambiare l’altezza della collina; usa i pulsanti per allargare la mappa.','Tap each number to change the hill height; use the buttons to resize the map.','Punti bassi','Low points','Somma (altezza + 1)','Sum (height + 1)'],
-10:['Una riga per variazione: scegli se sale o scende e di quanto.','One row per change: choose up or down and by how much.','Frequenza finale','Final frequency','Prima frequenza ripetuta','First repeated frequency'],
-11:['Scrivi la durata della gara, poi una riga per ogni renna con nome e velocità.','Enter the race duration, then one row per reindeer with name and speed.','Km della vincitrice','Winner’s km','Punti del vincitore','Winner’s points']};
-const dh=(n,i)=>DAYHELP[n][i*2+(LANG=='en'?1:0)];
+const DAYHELP = {
+  1: [
+    "Per ogni renna aggiungi i suoi carichi, uno per casella (es. 1000, poi 2000).",
+    "For each reindeer add its loads, one per box (e.g. 1000, 2000).",
+    "Carico più pesante",
+    "Heaviest load",
+    "Somma dei 3 più pesanti",
+    "Sum of the 3 heaviest",
+  ],
+  2: [
+    "Una riga per ogni movimento: scegli la direzione e quanti passi fa la slitta.",
+    "One row per move: choose the direction and how many steps the sleigh takes.",
+    "Distanza dalla partenza",
+    "Distance from the start",
+    "Distanza del primo punto ripassato",
+    "Distance of the first revisited point",
+  ],
+  3: [
+    "Una riga per parola: scrivila nella casella.",
+    "One row per word: type it in the box.",
+    "Parole buone (regole 1)",
+    "Nice words (rules 1)",
+    "Parole buone (regole 2)",
+    "Nice words (rules 2)",
+  ],
+  4: [
+    "Una riga per coppia di elfi: indica da che numero a che numero lavora ciascuno.",
+    "One row per pair of elves: enter the range each one works.",
+    "Turni contenuti",
+    "Contained shifts",
+    "Turni sovrapposti",
+    "Overlapping shifts",
+  ],
+  5: [
+    "Disegna la mappa: tocca le caselle per mettere o togliere gli abeti.",
+    "Draw the map: tap the cells to add or remove firs.",
+    "Abeti colpiti (3,1)",
+    "Firs hit (3,1)",
+    "Prodotto di 5 pendenze",
+    "Product of 5 slopes",
+  ],
+  6: [
+    "Una riga per ogni numero: cerchiamo quelli che sommano a 50.",
+    "One row per number: we look for those that add up to 50.",
+    "Prodotto della coppia",
+    "Pair product",
+    "Prodotto della terna",
+    "Triple product",
+  ],
+  7: [
+    "Una riga per pacco: tocca le parentesi per scriverle, ⌫ per cancellare.",
+    "One row per box: tap the brackets to type them, ⌫ to delete.",
+    "Righe bilanciate",
+    "Balanced rows",
+    "Parentesi mancanti (mediana)",
+    "Missing brackets (median)",
+  ],
+  8: [
+    "Una riga per ora: scrivi quanta neve misuri.",
+    "One row per hour: type the snow depth you measure.",
+    "Volte che la neve sale",
+    "Times the snow rises",
+    "Volte (somme di 3)",
+    "Times (sums of 3)",
+  ],
+  9: [
+    "Tocca ogni numero per cambiare l’altezza della collina; usa i pulsanti per allargare la mappa.",
+    "Tap each number to change the hill height; use the buttons to resize the map.",
+    "Punti bassi",
+    "Low points",
+    "Somma (altezza + 1)",
+    "Sum (height + 1)",
+  ],
+  10: [
+    "Una riga per variazione: scegli se sale o scende e di quanto.",
+    "One row per change: choose up or down and by how much.",
+    "Frequenza finale",
+    "Final frequency",
+    "Prima frequenza ripetuta",
+    "First repeated frequency",
+  ],
+  11: [
+    "Scrivi la durata della gara, poi una riga per ogni renna con nome e velocità.",
+    "Enter the race duration, then one row per reindeer with name and speed.",
+    "Km della vincitrice",
+    "Winner’s km",
+    "Punti del vincitore",
+    "Winner’s points",
+  ],
+};
+const dh = (n, i) => DAYHELP[n][i * 2 + (LANG == "en" ? 1 : 0)];
