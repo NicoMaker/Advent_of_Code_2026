@@ -149,11 +149,11 @@ function donut(parts) {
 }
 function rangeChart(p, st) {
   const W = 320,
-    L = 24,
+    L = 48,
     R = 8,
-    rh = 20,
-    H = p.length * rh + 26,
-    m = Math.max(...p.flat()),
+    rh = 25,
+    H = p.length * rh + 34,
+    m = Math.max(...p.flat(), 1),
     iw = W - L - R,
     sx = (v) => L + (v / m) * iw,
     C = { c: "#ffd166", o: "#2a9d8f", "": "#6c8579" };
@@ -161,13 +161,17 @@ function rangeChart(p, st) {
     .filter((v) => v <= m)
     .map(
       (v) =>
-        `<line class="gl" x1="${sx(v)}" x2="${sx(v)}" y1="4" y2="${H - 18}"/><text x="${sx(v)}" y="${H - 5}" text-anchor="middle">${v}</text>`,
+        `<line class="gl" x1="${sx(v)}" x2="${sx(v)}" y1="4" y2="${H - 24}"/><text x="${sx(v)}" y="${H - 7}" text-anchor="middle">${v}</text>`,
     )
     .join("");
   p.forEach(([a, b, c, d], i) => {
-    const y = 6 + i * rh,
+    const y = 4 + i * rh,
       k = C[st([a, b, c, d])];
-    g += `<text x="${L - 6}" y="${y + 11}" text-anchor="end">${i + 1}</text><rect class="grow" x="${sx(a - 1)}" y="${y}" width="${sx(b) - sx(a - 1)}" height="7" rx="3.5" fill="${k}"/><rect class="grow" x="${sx(c - 1)}" y="${y + 9}" width="${sx(d) - sx(c - 1)}" height="7" rx="3.5" fill="${k}" opacity=".6"/>`;
+    g += `<text x="8" y="${y + 15}">${i + 1}</text><text x="29" y="${y + 8}" text-anchor="middle">A</text><text x="29" y="${y + 19}" text-anchor="middle">B</text><rect class="grow" x="${sx(a - 1)}" y="${y}" width="${Math.max(1, sx(b) - sx(a - 1))}" height="8" rx="4" fill="${k}"><title>A: ${a}–${b}</title></rect><rect class="grow" x="${sx(c - 1)}" y="${y + 11}" width="${Math.max(1, sx(d) - sx(c - 1))}" height="8" rx="4" fill="${k}" opacity=".6"><title>B: ${c}–${d}</title></rect>`;
   });
-  return `<svg class="ch" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  return `<svg class="ch" role="img" aria-label="${tr("rangeChartLabel")}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend([
+    ["#ffd166", tr("rangeContained")],
+    ["#2a9d8f", tr("rangeOverlap")],
+    ["#6c8579", tr("rangeSeparate")],
+  ])}<p class="note">${tr("rangePairNote")}</p>`;
 }
