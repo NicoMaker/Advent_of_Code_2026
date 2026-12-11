@@ -111,8 +111,12 @@
 aoc-nav .strip {
   mask-image: none;
   -webkit-mask-image: none;
-  scrollbar-color: var(--gold) #173b2d;
+  scrollbar-width: none;
   scroll-padding-inline: 8px;
+}
+
+aoc-nav .strip::-webkit-scrollbar {
+  display: none;
 }
 
 aoc-nav .chip2 {
