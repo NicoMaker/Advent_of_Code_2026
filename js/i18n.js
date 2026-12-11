@@ -53,7 +53,8 @@ const UI = {
     rangeContained: "Turni contenuti",
     rangeOverlap: "Turni sovrapposti",
     rangeSeparate: "Turni separati",
-    rangePairNote: "Ogni numero è una coppia: A è la barra piena, B quella trasparente.",
+    rangePairNote:
+      "Ogni numero è una coppia: A è la barra piena, B quella trasparente.",
     rangeChartLabel: "Confronto degli intervalli dei turni",
     axH: "ora",
     axSnow: "neve",
@@ -135,7 +136,8 @@ const UI = {
     rangeContained: "Contained shifts",
     rangeOverlap: "Overlapping shifts",
     rangeSeparate: "Separate shifts",
-    rangePairNote: "Each number is one pair: A is the solid bar, B the translucent one.",
+    rangePairNote:
+      "Each number is one pair: A is the solid bar, B the translucent one.",
     rangeChartLabel: "Comparison of shift ranges",
     axH: "hour",
     axSnow: "snow",

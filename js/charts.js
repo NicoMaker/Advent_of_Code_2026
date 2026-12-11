@@ -169,9 +169,11 @@ function rangeChart(p, st) {
       k = C[st([a, b, c, d])];
     g += `<text x="8" y="${y + 15}">${i + 1}</text><text x="29" y="${y + 8}" text-anchor="middle">A</text><text x="29" y="${y + 19}" text-anchor="middle">B</text><rect class="grow" x="${sx(a - 1)}" y="${y}" width="${Math.max(1, sx(b) - sx(a - 1))}" height="8" rx="4" fill="${k}"><title>A: ${a}–${b}</title></rect><rect class="grow" x="${sx(c - 1)}" y="${y + 11}" width="${Math.max(1, sx(d) - sx(c - 1))}" height="8" rx="4" fill="${k}" opacity=".6"><title>B: ${c}–${d}</title></rect>`;
   });
-  return `<svg class="ch" role="img" aria-label="${tr("rangeChartLabel")}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend([
-    ["#ffd166", tr("rangeContained")],
-    ["#2a9d8f", tr("rangeOverlap")],
-    ["#6c8579", tr("rangeSeparate")],
-  ])}<p class="note">${tr("rangePairNote")}</p>`;
+  return `<svg class="ch" role="img" aria-label="${tr("rangeChartLabel")}" viewBox="0 0 ${W} ${H}">${g}</svg>${legend(
+    [
+      ["#ffd166", tr("rangeContained")],
+      ["#2a9d8f", tr("rangeOverlap")],
+      ["#6c8579", tr("rangeSeparate")],
+    ],
+  )}<p class="note">${tr("rangePairNote")}</p>`;
 }
