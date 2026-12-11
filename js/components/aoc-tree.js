@@ -44,14 +44,16 @@ customElements.define(
   "aoc-tree",
   class extends HTMLElement {
     connectedCallback() {
-      let n = 1,
+      let top = 25,
         h = `<h1>🎄 ${tr("title")} ${YEAR}</h1><p class="sub">${tr("pick", D.length, 25 - D.length)}</p>${D.length < 25 ? `<div class="nextbox">${tr("nextday")} ${D.length + 1} · <aoc-status n="${D.length + 1}"></aoc-status></div>` : ""}<aoc-links home></aoc-links><div class="xtree"><div class="star">⭐</div>`;
       TREE_TIERS.forEach((rows, t) => {
         h += `<div class="tier t${t}"><aoc-decor t="${t}"></aoc-decor>`;
         for (const c of rows) {
           h += '<div class="row">';
-          for (let i = 0; i < c; i++, n++)
-            h += `<aoc-ornament n="${n}"></aoc-ornament>`;
+          // si numera dal basso: 1 alla base, 25 in punta
+          top -= c;
+          for (let i = 1; i <= c; i++)
+            h += `<aoc-ornament n="${top + i}"></aoc-ornament>`;
           h += "</div>";
         }
         h += "</div>";
