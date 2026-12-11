@@ -1,0 +1,9 @@
+Apri index.html con un doppio clic: non serve installare nulla né avviare un server.
+Open index.html with a double click: nothing to install, no server needed.
+Per aggiungere il giorno 12 / To add day 12: crea js/days/day12.js (registerDay(12,{...})), aggiungi la riga <script> in index.html e la traduzione in DAYEN (js/i18n.js).
+Albero = Home: js/components/aoc-tree.js (3 piani: 1,2,3 · 2,3,4 · 5,5), aoc-ornament.js (pallina), aoc-home.js (link Home/Giorno 1), aoc-foot.js (barra in fondo).
+Addobbi: aoc-decor.js (festoni, luci, fiocchi nell'albero) e aoc-lights.js (lucine in cima alla pagina).
+Stato giorni: aoc-status.js (Pronto / In sviluppo / conto alla rovescia). Link ad adventofcode.com: aoc-links.js. Navigazione: barra fissa aoc-nav.js + scorrimento a dito + frecce tastiera.
+Responsive: telefono piccolo (320px), telefono, tablet, desktop (pagine dei giorni a 2 colonne da 1000px) — vedi fine di css/style.css.
+Cielo con slitta, renne e stelle: aoc-sky.js. Babbo Natale che saluta e Rudolph: dentro aoc-tree.js.
+Scintille al tocco: aoc-fx.js.
