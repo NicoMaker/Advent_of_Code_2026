@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1a14;
+  --bg2: #12372a;
+  --red: #e63946;
+  --gold: #ffd166;
+  --tx: #f1f7ed;
+  --mut: #9db8a8;
+  --card: #10261cdd;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, var(--bg2), var(--bg) 70%) fixed;
+  color: var(--tx);
+  font:
+    16px/1.5 Georgia,
+    "Times New Roman",
+    serif;
+}
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+main {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 14px 60px;
+}
+h1 {
+  font-size: clamp(26px, 7vw, 44px);
+  text-align: center;
+  margin: 10px 0 0;
+  color: var(--gold);
+  text-shadow: 0 0 18px #ffd16655;
+}
+.sub,
+.legend {
+  text-align: center;
+  color: var(--mut);
+}
+.star {
+  text-align: center;
+  font-size: 40px;
+  animation: tw 2s infinite alternate;
+  margin-bottom: -6px;
+}
+@keyframes tw {
+  to {
+    transform: scale(1.2) rotate(12deg);
+    filter: drop-shadow(0 0 12px gold);
+  }
+}
+.row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(4px, 1.2vw, 10px);
+  margin-bottom: clamp(4px, 1.2vw, 10px);
+}
+.day {
+  width: clamp(30px, 8.4vw, 56px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #fff6;
+  font:
+    700 clamp(12px, 3.4vw, 18px) Georgia,
+    serif;
+  color: #fff;
+  cursor: pointer;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ff8a8a,
+    var(--red) 60%,
+    #8d1b27
+  );
+  box-shadow: 0 0 10px #e6394688;
+  transition: 0.2s;
+}
+.day.b3 {
+  background: radial-gradient(circle at 30% 30%, #fff3b0, #e0a800 60%, #8a6500);
+  box-shadow: 0 0 10px #ffd16688;
+  color: #3b2a00;
+}
+.day.b1 {
+  background: radial-gradient(circle at 30% 30%, #9be7ff, #2a9d8f 60%, #12504a);
+}
+.day:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.12);
+}
+.day.locked {
+  opacity: 0.55;
+  filter: grayscale(0.7);
+}
+.day.locked:hover {
+  opacity: 0.9;
+  filter: none;
+}
+.day:disabled {
+  background: #1c3a2d;
+  color: #5f8070;
+  box-shadow: none;
+  border-color: #ffffff22;
+  cursor: not-allowed;
+}
+.trunk {
+  width: 36px;
+  height: 34px;
+  margin: 2px auto 0;
+  background: linear-gradient(90deg, #5a3921, #8b5a2b, #5a3921);
+  border-radius: 3px;
+}
+.legend {
+  font-size: 14px;
+  margin-top: 18px;
+}
+.back,
+.btn {
+  background: var(--red);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font:
+    600 15px Georgia,
+    serif;
+  cursor: pointer;
+}
+.back {
+  background: #ffffff18;
+}

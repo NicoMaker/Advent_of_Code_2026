@@ -6,19 +6,36 @@ customElements.define(
       const n = (this.n = +this.getAttribute("n")),
         q = D[n - 1],
         x = LANG == "en" ? DAYEN[n] : q,
-        text = DAYTEXT[n] ?? q.ex;
+        text = DAYTEXT[n] ?? q.ex,
+        guide = DAYVIS[n]?.[LANG] ?? "";
       this.innerHTML = `<aoc-nav n="${n}"></aoc-nav>
-  <div class="card"><aoc-status n="${n}"></aoc-status><h2>🎁 ${tr("day")} ${n}: ${x.t}</h2><p>${x.d}</p><p class="note">${tr("orig")}</p><aoc-links n="${n}"></aoc-links></div>
+  <div class="card"><aoc-status n="${n}"></aoc-status><h2>🎁 ${tr("day")} ${n}: ${x.t}</h2><p>${x.d}</p><p class="note">${tr("orig")}</p><aoc-links n="${n}"></aoc-links>
+   <button class="back statement-open" type="button" aria-haspopup="dialog">📝 ${tr("summary")}</button>
+   <dialog class="statement-dialog" aria-labelledby="statement-title">
+    <form method="dialog"><button class="back statement-close" aria-label="${tr("close")}">×</button></form>
+    <h2 id="statement-title">${tr("summaryTitle")}</h2>
+    <div class="statement-grid">
+     <section lang="it"><h3>Italiano · ${q.t}</h3><p>${q.d}</p></section>
+     <section lang="en"><h3>English · ${DAYEN[n].t}</h3><p>${DAYEN[n].d}</p></section>
+    </div>
+    <p class="note">${tr("summaryNote")}</p>
+    <a class="statement-link" href="https://adventofcode.com/${YEAR}/day/${n}" target="_blank" rel="noopener noreferrer">${tr("summaryLink")}</a>
+   </dialog></div>
   <div class="card"><b class="step">1️⃣ ${tr("yourdata")}</b><p class="hint">👉 ${dh(n, 0)}</p><aoc-form></aoc-form>
    <div class="bar" style="margin-top:12px"><button class="back ex">${tr("reload")}</button></div>
    <details style="margin-top:10px"><summary class="note">${tr("adv")}</summary><textarea spellcheck="false"></textarea><button class="btn go" style="margin-top:8px">${tr("apply")}</button></details></div>
   <b class="step">2️⃣ ${tr("result")}</b>
   <div class="res"><div><span>⭐ ${tr("p1")}</span><b class="p1"></b><em>${dh(n, 1)}</em></div><div><span>⭐⭐ ${tr("p2")}</span><b class="p2"></b><em>${dh(n, 2)}</em></div></div>
-  <div class="card"><b class="step">3️⃣ ${tr("draw")}</b><div class="viz"></div></div>
+  <div class="card visualization-card"><b class="step">3️⃣ ${tr("draw")}</b><div class="chart-guide"><strong>${tr("chartReading")}</strong><p>${guide}</p></div><div class="viz"></div></div>
   <aoc-foot n="${n}"></aoc-foot>`;
       const $ = (s) => this.querySelector(s),
         ta = $("textarea"),
-        form = $("aoc-form");
+        form = $("aoc-form"),
+        statement = $("dialog.statement-dialog");
+      $(".statement-open").onclick = () => statement.showModal();
+      statement.addEventListener("click", (event) => {
+        if (event.target === statement) statement.close();
+      });
       const load = (t) => {
         ta.value = DAYTEXT[n] = t;
         form.init(n, t, (v) => {
