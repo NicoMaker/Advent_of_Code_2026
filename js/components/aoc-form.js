@@ -126,18 +126,40 @@ customElements.define(
         g.style.gridTemplateColumns = `repeat(${W},minmax(0,1fr))`;
         this.st.forEach((r, y) =>
           [...r].forEach((c, x) => {
-            const b = mk(
-              "button",
-              "gc" + (F.vals.length == 2 && c == "#" ? " on" : ""),
-              F.show[c] ?? c,
-            );
-            b.onclick = () => {
-              const nv = F.vals[(F.vals.indexOf(c) + 1) % F.vals.length];
-              this.st[y] =
-                this.st[y].slice(0, x) + nv + this.st[y].slice(x + 1);
-              change();
+            const inp = mk("input", "gc" + (F.vals.length == 2 && c == "#" ? " on" : ""));
+            inp.type = "text";
+            inp.maxLength = 1;
+            inp.value = F.show[c] ?? c;
+            inp.inputMode = F.vals.length > 2 ? "numeric" : "text"; // numeric per 0-9
+            
+            // Al clic, ruota il valore (se non è già in focus)
+            inp.onclick = () => {
+              if (document.activeElement === inp) return; // se sto scrivendo, non girare
+              const cur = this.st[y][x];
+              const nv = F.vals[(F.vals.indexOf(cur) + 1) % F.vals.length];
+              this.st[y] = this.st[y].slice(0, x) + nv + this.st[y].slice(x + 1);
+              inp.value = F.show[nv] ?? nv;
+              inp.classList.toggle("on", F.vals.length == 2 && nv == "#");
+              this.out();
             };
-            g.append(b);
+
+            // Mentre scrivi, aggiorna il valore
+            inp.oninput = () => {
+              let v = inp.value.slice(-1);
+              if (F.vals.includes(v)) {
+                this.st[y] = this.st[y].slice(0, x) + v + this.st[y].slice(x + 1);
+                inp.value = F.show[v] ?? v;
+                inp.classList.toggle("on", F.vals.length == 2 && v == "#");
+                this.out();
+              } else {
+                inp.value = F.show[this.st[y][x]] ?? this.st[y][x];
+              }
+            };
+            
+            // Seleziona tutto quando entri in focus per sovrascrivere
+            inp.onfocus = () => inp.select();
+
+            g.append(inp);
           }),
         );
         box.append(g);

@@ -133,3 +133,18 @@ details summary {
   width: 44px;
   height: 44px;
 }
+
+/* Stile per gli input della griglia (ora che sono scrivibili) */
+.gc {
+  font-family: inherit; /* Mantiene il font del sito */
+  border: 1px solid #ffffff33;
+  outline: none;
+  text-align: center;
+  padding: 0;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.gc:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 2px #ffd16633;
+}
