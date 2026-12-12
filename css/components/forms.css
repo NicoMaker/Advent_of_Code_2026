@@ -150,3 +150,28 @@ details summary {
   border-color: var(--gold);
   box-shadow: 0 0 0 2px #ffd16633;
 }
+
+/* campo di scrittura diretta della mappa */
+.gwrite {
+  display: block;
+  margin-top: 12px;
+}
+.gtext {
+  width: 100%;
+  font:
+    600 18px/1.5 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+  letter-spacing: 0.12em;
+}
+.gmsg {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+}
+.gc:focus-visible {
+  transform: scale(1.12);
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,150 @@
+/* Livello moderno: token, vetro, tipografia, focus e movimento ridotto. Caricato per ultimo. */
+:root {
+  --radius: 20px;
+  --line: color-mix(in srgb, #fff 14%, transparent);
+  --glass: color-mix(in srgb, #10261c 74%, transparent);
+  --ring: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
+  --font:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", sans-serif;
+  --font-display:
+    "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff44 transparent;
+}
+body {
+  font-family: var(--font);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-wrap: pretty;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* schede di vetro */
+.card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+  box-shadow:
+    0 1px 0 #ffffff1a inset,
+    0 20px 40px -22px #000c;
+}
+
+/* pulsanti a pillola */
+.btn,
+.back {
+  font-family: var(--font);
+  font-weight: 600;
+  border-radius: 999px;
+}
+.btn {
+  background: linear-gradient(135deg, #ffd166, #f4a259);
+  color: #3b2a00;
+  border: 0;
+  box-shadow: 0 8px 20px -10px #ffd166aa;
+}
+.back {
+  background: color-mix(in srgb, #fff 8%, transparent);
+  border: 1px solid var(--line);
+}
+
+/* campi di inserimento */
+.fld input,
+.fld select,
+.item input,
+textarea {
+  font-family: var(--font);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, #fff 7%, transparent);
+  color: var(--tx);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.fld input:focus,
+.fld select:focus,
+.item input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: var(--ring);
+  background: color-mix(in srgb, #fff 11%, transparent);
+}
+textarea {
+  font-family: var(--font-mono);
+  font-size: 15px;
+}
+.gtext {
+  font-size: 18px;
+}
+
+/* risultati: numeri grandi e leggibili */
+.res {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.res div {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}
+.res b {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(30px, 8vw, 46px);
+  line-height: 1.1;
+}
+
+/* griglie: caselle con "mappa di calore" per le cifre (giorno 9) */
+.ggrid {
+  gap: 4px;
+  max-width: 460px;
+}
+.gc {
+  font-family: var(--font-mono);
+  border-radius: 9px;
+  color: #fff;
+}
+.gc[style*="--v"] {
+  background: hsl(150 45% calc(12% + var(--v) * 5%));
+  border-color: hsl(150 40% calc(20% + var(--v) * 5%));
+}
+.gc[style*="--v"]:focus {
+  border-color: var(--gold);
+  box-shadow: var(--ring);
+}
+
+/* striscia dei giorni e barra in alto */
+.strip {
+  scrollbar-width: none;
+}
+.chip2 {
+  font-family: var(--font);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

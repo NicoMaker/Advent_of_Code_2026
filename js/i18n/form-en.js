@@ -1,0 +1,53 @@
+/* Traduzioni dei moduli */
+const FORM_EN = {
+  "Tocca una casella per mettere o togliere un abete 🎄, oppure scrivi la mappa qui sotto (. = vuoto, # = abete).":
+    "Tap a cell to add or remove a tree 🎄, or type the map below (. = empty, # = tree).",
+  "✍️ Scrivi o incolla la mappa: . = vuoto, # = abete":
+    "✍️ Type or paste the map: . = empty, # = tree",
+  "✍️ Scrivi un numero (0–9) in ogni casella: dopo la cifra passi alla successiva. Frecce ← ↑ → ↓ per muoverti, oppure tocca una casella per cambiare cifra. Più sotto puoi anche incollare tutta la mappa.":
+    "✍️ Type a number (0–9) in each cell: after each digit you move to the next one. Arrow keys ← ↑ → ↓ to move around, or tap a cell to change its digit. You can also paste the whole map below.",
+  "✍️ Scrivi o incolla la mappa: una riga di cifre per ogni riga (es. 2199943210)":
+    "✍️ Type or paste the map: one row of digits per line (e.g. 2199943210)",
+  "+ Aggiungi un carico": "+ Add a load",
+  Carico: "Load",
+  "+ Aggiungi una renna": "+ Add a reindeer",
+  "Carichi (separati da virgola)": "Loads (comma separated)",
+  "+ Aggiungi un movimento": "+ Add a move",
+  Direzione: "Direction",
+  "➡ Destra": "➡ Right",
+  "⬅ Sinistra": "⬅ Left",
+  "⬆ Su": "⬆ Up",
+  "⬇ Giù": "⬇ Down",
+  Passi: "Steps",
+  "+ Aggiungi una parola": "+ Add a word",
+  Parola: "Word",
+  "es. regalo": "e.g. gift",
+  "+ Aggiungi una coppia di turni": "+ Add a pair of shifts",
+  "Elfo A da": "Elf A from",
+  a: "to",
+  "Elfo B da": "Elf B from",
+  "Tocca una casella per mettere o togliere un abete 🎄":
+    "Tap a cell to add or remove a fir 🎄",
+  "+ Aggiungi un numero": "+ Add a number",
+  Numero: "Number",
+  "+ Aggiungi una riga": "+ Add a row",
+  "Tocca le parentesi": "Tap the brackets",
+  "+ Aggiungi una misura": "+ Add a reading",
+  "Profondità neve": "Snow depth",
+  "Tocca un numero per cambiare l’altezza (0–9)":
+    "Tap a number to change the height (0–9)",
+  "+ Aggiungi una variazione": "+ Add a change",
+  Segno: "Sign",
+  "➕ Sale": "➕ Up",
+  "➖ Scende": "➖ Down",
+  "Di quanto": "By how much",
+  "Durata della gara (secondi)": "Race duration (seconds)",
+  Nome: "Name",
+  "Velocità (km/s)": "Speed (km/s)",
+  "Secondi di corsa": "Seconds running",
+  "Secondi di riposo": "Seconds resting",
+  "+ riga": "+ row",
+  "− riga": "− row",
+  "+ colonna": "+ column",
+  "− colonna": "− column",
+};

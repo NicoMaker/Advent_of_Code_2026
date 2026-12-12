@@ -82,7 +82,8 @@ FORMS[5] = {
   vals: [".", "#"],
   show: { ".": "", "#": "🎄" },
   def: ["..#.", "#...", ".#..", "...#"],
-  hint: "Tocca una casella per mettere o togliere un abete 🎄",
+  hint: "Tocca una casella per mettere o togliere un abete 🎄, oppure scrivi la mappa qui sotto (. = vuoto, # = abete).",
+  write: "✍️ Scrivi o incolla la mappa: . = vuoto, # = abete",
 };
 FORMS[6] = rowsTxt({
   add: "+ Aggiungi un numero",
@@ -102,7 +103,9 @@ FORMS[9] = {
   vals: [..."0123456789"],
   show: {},
   def: ["2199", "3987", "9856"],
-  hint: "Tocca un numero per cambiare l’altezza (0–9)",
+  hint: "✍️ Scrivi un numero (0–9) in ogni casella: dopo la cifra passi alla successiva. Frecce ← ↑ → ↓ per muoverti, oppure tocca una casella per cambiare cifra. Più sotto puoi anche incollare tutta la mappa.",
+  write:
+    "✍️ Scrivi o incolla la mappa: una riga di cifre per ogni riga (es. 2199943210)",
 };
 FORMS[10] = {
   add: "+ Aggiungi una variazione",

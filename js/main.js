@@ -56,4 +56,5 @@ addEventListener(
   },
   { passive: true },
 );
+
 setLang(LANG);

@@ -4,7 +4,7 @@ registerDay(9, {
   d: "Mappa altezze (0-9). Un <i>punto basso</i> è più basso dei 4 vicini. <b>P1:</b> quanti sono. <b>P2:</b> somma di (altezza+1).",
   ex: "2199943210\n3987894921\n9856789892\n8767896789\n9899965678",
   f: (s) => {
-    const g = L(s).map((r) => [...r].map(Number));
+    const g = digitMap(s).map((r) => [...r].map(Number));
     let r = 0;
     const l = low(g);
     l.forEach((k) => {
@@ -14,12 +14,12 @@ registerDay(9, {
     return [l.size, r];
   },
   v: (s) => {
-    const g = L(s).map((r) => [...r].map(Number)),
+    const g = digitMap(s).map((r) => [...r].map(Number)),
       l = low(g),
       h = Array(10).fill(0);
     g.flat().forEach((v) => h[v]++);
     return (
-      grid(L(s), (c, x, y) => [
+      grid(digitMap(s), (c, x, y) => [
         c,
         l.has(x + "," + y) ? "hot" : "",
         `background:hsl(150 45% ${12 + c * 5}%)`,
