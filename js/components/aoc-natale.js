@@ -13,10 +13,16 @@ customElements.define(
             ? ""
             : `<p class="note">🎄 ${
                 k > 1
-                  ? it ? `Mancano ${k} giorni a Natale` : `${k} days until Christmas`
+                  ? it
+                    ? `Mancano ${k} giorni a Natale`
+                    : `${k} days until Christmas`
                   : k == 1
-                    ? it ? "Manca 1 giorno a Natale" : "1 day until Christmas"
-                    : it ? "Oggi è Natale! 🎅" : "It's Christmas! 🎅"
+                    ? it
+                      ? "Manca 1 giorno a Natale"
+                      : "1 day until Christmas"
+                    : it
+                      ? "Oggi è Natale! 🎅"
+                      : "It's Christmas! 🎅"
               }</p>`;
       });
     }
