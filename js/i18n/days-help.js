@@ -89,4 +89,12 @@ const DAYHELP = {
     "Punti del vincitore",
     "Winner’s points",
   ],
+  12: [
+    "Scrivi una riga per ogni collegamento: da quale città, a quale città e quanti km.",
+    "Write one row per connection: from which city, to which city and how many km.",
+    "Percorso più corto (km)",
+    "Shortest route (km)",
+    "Percorso più lungo (km)",
+    "Longest route (km)",
+  ],
 };

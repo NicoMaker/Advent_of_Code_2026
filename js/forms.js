@@ -157,3 +157,23 @@ FORMS[11] = {
     return { head: h || "1000", rows: r.map((l) => l.split(" ")) };
   },
 };
+FORMS[12] = {
+  add: "+ Aggiungi una tappa",
+  tag: (i) => "📍 " + (i + 1),
+  cols: [
+    { t: "txt", l: "Da", d: "" },
+    { t: "txt", l: "A", d: "" },
+    { t: "num", l: "Distanza (km)", d: "" },
+  ],
+  to: (s) =>
+    s.rows
+      .filter((r) => (r[0] || "").trim() && (r[1] || "").trim())
+      .map((r) => `${r[0].trim()} to ${r[1].trim()} = ${r[2] || 0}`)
+      .join("\n"),
+  from: (t) => ({
+    rows: lines(t).map((l) => {
+      const m = l.match(/^(.+?)\s+to\s+(.+?)\s*=\s*(\d+)\s*$/i);
+      return m ? [m[1].trim(), m[2].trim(), m[3]] : ["", "", ""];
+    }),
+  }),
+};

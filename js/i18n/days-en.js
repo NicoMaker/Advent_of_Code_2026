@@ -44,4 +44,8 @@ const DAYEN = {
     t: "The reindeer race",
     d: "First line: duration in seconds. Then <code>Name speed run rest</code>. <b>P1:</b> distance of the winner. <b>P2:</b> winner’s points if the leader gets 1 point every second.",
   },
+  12: {
+    t: "Santa’s route",
+    d: "Each line is a leg: <code>Roma to Milano = 464</code> (km). Santa starts in any city and visits all of them exactly once (max 9 cities). <b>P1:</b> length of the shortest route. <b>P2:</b> length of the longest.",
+  },
 };

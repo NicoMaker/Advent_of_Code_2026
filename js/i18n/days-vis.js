@@ -44,4 +44,8 @@ const DAYVIS = {
     it: "Le linee mostrano i chilometri percorsi nel tempo; le barre confrontano la distanza finale delle renne.",
     en: "The lines show distance over time; the bars compare the reindeers' final distances.",
   },
+  12: {
+    it: "Ogni barra è un tratto del percorso, nell’ordine di viaggio: verde per il più corto, rosso per il più lungo.",
+    en: "Each bar is one leg of the route, in travel order: green for the shortest, red for the longest.",
+  },
 };

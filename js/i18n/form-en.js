@@ -1,5 +1,9 @@
 /* Traduzioni dei moduli */
 const FORM_EN = {
+  "+ Aggiungi una tappa": "+ Add a leg",
+  Da: "From",
+  A: "To",
+  "Distanza (km)": "Distance (km)",
   "Tocca una casella per mettere o togliere un abete 🎄, oppure scrivi la mappa qui sotto (. = vuoto, # = abete).":
     "Tap a cell to add or remove a tree 🎄, or type the map below (. = empty, # = tree).",
   "✍️ Scrivi o incolla la mappa: . = vuoto, # = abete":

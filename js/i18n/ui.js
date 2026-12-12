@@ -89,6 +89,8 @@ const UI = {
     v8: "❄ andamento della neve",
     v10: "🔔 frequenza passo dopo passo (ripetuta: {0})",
     v11: "km percorsi dopo {0} s",
+    v12s: "Percorso più corto",
+    v12l: "Percorso più lungo",
   },
   en: {
     title: "Advent of Code",
@@ -178,5 +180,7 @@ const UI = {
     v8: "❄ snow depth trend",
     v10: "🔔 frequency step by step (repeated: {0})",
     v11: "km covered after {0} s",
+    v12s: "Shortest route",
+    v12l: "Longest route",
   },
 };
