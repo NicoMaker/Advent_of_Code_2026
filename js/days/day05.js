@@ -40,6 +40,18 @@ registerDay(5, {
           labels: sl.map(([x, y]) => x + "," + y),
           colors: sl.map((q, i) => (i == 1 ? "#ffd166" : "#2a9d8f")),
         },
+      ) +
+      trend(
+        "l5",
+        sl.map(([dx, dy], i) => {
+          let n = 0;
+          return {
+            name: `(${dx},${dy})`,
+            pts: slope(g, dx, dy).p.map(([, y, t]) => [y + 1, (n += +t)]),
+            color: PAL[i],
+          };
+        }),
+        { xt: tr("axRow") },
       )
     );
   },

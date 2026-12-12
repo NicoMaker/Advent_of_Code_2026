@@ -19,6 +19,21 @@ registerDay(12, {
             color,
           })),
         );
-    return show("v12s", best, "#2a9d8f") + show("v12l", worst, "#e63946");
+    return (
+      show("v12s", best, "#2a9d8f") +
+      show("v12l", worst, "#e63946") +
+      trend(
+        "l12",
+        [
+          [best, "v12s", "#2a9d8f"],
+          [worst, "v12l", "#e63946"],
+        ].map(([r, label, color]) => ({
+          name: tr(label),
+          pts: [[0, 0], ...running(r.legs)],
+          color,
+        })),
+        { xt: tr("axLeg"), yt: "km" },
+      )
+    );
   },
 });

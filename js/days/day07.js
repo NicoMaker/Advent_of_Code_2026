@@ -30,7 +30,20 @@ registerDay(7, {
           return `<div class="hb"><i class="${k == "ok" ? "ok" : k == "bad" ? "no" : "hot"}" style="font-style:normal;padding:0 8px;border-radius:99px">${k == "ok" ? "✅" : k == "bad" ? "❌" : "➕" + n}</i><code>${esc(l)}</code></div>`;
         })
         .join("") +
-      "</div>"
+      "</div>" +
+      trend(
+        "l7",
+        [
+          ["ok", "cOk", "#2d9d6a"],
+          ["bad", "cBad", "#e63946"],
+          ["inc", "cInc", "#ffd166"],
+        ].map(([k, label, color]) => ({
+          name: tr(label),
+          pts: running(r.map((x) => x[0] == k)),
+          color,
+        })),
+        { xt: tr("axRow") },
+      )
     );
   },
 });

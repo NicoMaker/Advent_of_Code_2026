@@ -37,15 +37,17 @@ function lineChart(S, o = {}) {
     y1 = Y[Y.length - 1];
   const sx = (x) => l + (x1 == x0 ? 0.5 : (x - x0) / (x1 - x0)) * iw,
     sy = (y) => t + ih - ((y - y0) / (y1 - y0 || 1)) * ih;
-  let g = Y.map(
+  /* se i dati sono interi, niente tacche con la virgola */
+  const whole = ys.every(Number.isInteger);
+  let g = Y.filter((v) => !whole || Number.isInteger(v)).map(
     (v) =>
       `<line class="gl" x1="${l}" x2="${W - r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${l - 5}" y="${sy(v) + 3}" text-anchor="end">${fmt(v)}</text>`,
   ).join("");
   g += tk(x0, x1, 4)
-    .filter((v) => v >= x0 && v <= x1)
+    .filter((v) => v >= x0 && v <= x1 && Number.isInteger(v))
     .map(
       (v) =>
-        `<text x="${sx(v)}" y="${H - 12}" text-anchor="middle">${fmt(Math.round(v))}</text>`,
+        `<text x="${sx(v)}" y="${H - 12}" text-anchor="middle">${fmt(v)}</text>`,
     )
     .join("");
   if (o.xt)
@@ -81,6 +83,15 @@ function lineChart(S, o = {}) {
       : "")
   );
 }
+/* grafico a linee con titolo: serie, chiave del titolo, opzioni di lineChart */
+const trend = (key, S, o = {}) =>
+  `<p class="note"><b>📈 ${tr(key)}</b></p>` +
+  lineChart(S, { zero: 1, leg: S.map((s, i) => [s.color || PAL[i], s.name]), ...o });
+/* totale progressivo: [[1, a], [2, a+b], …] */
+const running = (vals) => {
+  let t = 0;
+  return vals.map((v, i) => [i + 1, (t += +v)]);
+};
 function barChart(rows, o = {}) {
   const W = 320,
     L = 64,

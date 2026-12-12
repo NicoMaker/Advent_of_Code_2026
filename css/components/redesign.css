@@ -129,10 +129,19 @@ aoc-nav {
   color: var(--gold);
   background: #f6c4531a;
   border-color: #f6c45255;
-  margin-right: 4px;
-  position: sticky;
-  left: 0;
-  z-index: 2;
+  flex: 0 0 auto;
+}
+/* Home fuori dalla striscia: non copre più i giorni */
+.striprow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.striprow .strip {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-inline: 22px;
 }
 .chip2.home:hover {
   background: #f6c45233;
@@ -168,10 +177,10 @@ aoc-nav {
   height: 100%;
   pointer-events: none;
 }
-.snow.back {
+.snow.snow-back {
   z-index: 0;
 }
-.snow.front {
+.snow.snow-front {
   z-index: 8;
   filter: blur(2.5px);
 }
