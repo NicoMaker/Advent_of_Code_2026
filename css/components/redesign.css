@@ -804,3 +804,9 @@ aoc-lights[bottom] {
     font-size: 12px;
   }
 }
+
+/* mancano X giorni a Natale: centrato nella Home */
+aoc-tree aoc-natale {
+  display: block;
+  text-align: center;
+}

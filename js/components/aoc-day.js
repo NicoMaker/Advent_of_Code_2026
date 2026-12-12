@@ -13,7 +13,7 @@ customElements.define(
           : (DAYTEXT[n] ?? saved(n) ?? ex),
         guide = DAYVIS[n]?.[LANG] ?? "";
       this.innerHTML = `<aoc-nav n="${n}"></aoc-nav>
-  <div class="card"><aoc-status n="${n}"></aoc-status><h2>🎁 ${tr("day")} ${n}: ${x.t}</h2><p>${x.d}</p><p class="note">${tr("orig")}</p><aoc-links n="${n}"></aoc-links>
+  <div class="card"><aoc-status n="${n}"></aoc-status><aoc-natale></aoc-natale><h2>🎁 ${tr("day")} ${n}: ${x.t}</h2><p>${x.d}</p><p class="note">${tr("orig")}</p><aoc-links n="${n}"></aoc-links>
    <button class="back statement-open" type="button" aria-haspopup="dialog">📝 ${tr("summary")}</button>
    <dialog class="statement-dialog" aria-labelledby="statement-title">
     <form method="dialog"><button class="back statement-close" aria-label="${tr("close")}">×</button></form>

@@ -45,7 +45,7 @@ customElements.define(
   class extends HTMLElement {
     connectedCallback() {
       let n = 1,
-        h = `<h1>🎄 ${tr("title")} ${YEAR}</h1><p class="sub">${tr("pick", D.length, 25 - D.length)}</p>${D.length < 25 ? `<div class="nextbox">${tr("nextday")} ${D.length + 1} · <aoc-status n="${D.length + 1}"></aoc-status></div>` : ""}<aoc-links home></aoc-links><div class="xtree"><div class="star">⭐</div>`;
+        h = `<h1>🎄 ${tr("title")} ${YEAR}</h1><p class="sub">${tr("pick", D.length, 25 - D.length)}</p>${D.length < 25 ? `<div class="nextbox">${tr("nextday")} ${D.length + 1} · <aoc-status n="${D.length + 1}"></aoc-status></div>` : ""}<aoc-natale></aoc-natale><aoc-links home></aoc-links><div class="xtree"><div class="star">⭐</div>`;
       TREE_TIERS.forEach((rows, t) => {
         h += `<div class="tier t${t}"><aoc-decor t="${t}"></aoc-decor>`;
         for (const c of rows) {
