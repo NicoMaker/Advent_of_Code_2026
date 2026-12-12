@@ -6,7 +6,9 @@ customElements.define(
       const n = (this.n = +this.getAttribute("n")),
         q = D[n - 1],
         x = LANG == "en" ? DAYEN[n] : q,
-        text = DAYTEXT[n] ?? saved(n) ?? q.ex,
+        ex = LANG == "en" && q.exen ? q.exen : q.ex,
+        /* se i dati sono ancora l'esempio dell'altra lingua, mostra quello della lingua attuale (Roma a Milano ⇄ Rome to Milan) */
+        text = [q.ex, q.exen].includes(DAYTEXT[n]) ? ex : (DAYTEXT[n] ?? saved(n) ?? ex),
         guide = DAYVIS[n]?.[LANG] ?? "";
       this.innerHTML = `<aoc-nav n="${n}"></aoc-nav>
   <div class="card"><aoc-status n="${n}"></aoc-status><h2>🎁 ${tr("day")} ${n}: ${x.t}</h2><p>${x.d}</p><p class="note">${tr("orig")}</p><aoc-links n="${n}"></aoc-links>
@@ -47,7 +49,7 @@ customElements.define(
         this.run();
       };
       $(".ex").onclick = () => {
-        load(q.ex);
+        load(ex);
         save(n, null);
       };
       $(".clr").onclick = () => {

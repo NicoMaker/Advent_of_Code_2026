@@ -1,8 +1,9 @@
 /* Giorno 12 — task, soluzione e visualizzazione */
 registerDay(12, {
   t: "Il giro di Babbo Natale",
-  d: "Ogni riga è una tappa: <code>Roma to Milano = 464</code> (km). Babbo Natale parte da una città qualsiasi e le visita tutte una sola volta (massimo 9 città). <b>P1:</b> lunghezza del percorso più corto. <b>P2:</b> lunghezza del più lungo.",
-  ex: "Roma to Milano = 464\nRoma to Napoli = 518\nMilano to Napoli = 141",
+  d: "Ogni riga è una tappa: <code>Roma a Milano = 464</code> (km). Babbo Natale parte da una città qualsiasi e le visita tutte una sola volta (massimo 9 città). <b>P1:</b> lunghezza del percorso più corto. <b>P2:</b> lunghezza del più lungo.",
+  ex: "Roma a Milano = 464\nRoma a Napoli = 518\nMilano a Napoli = 141",
+  exen: "Rome to Milan = 464\nRome to Naples = 518\nMilan to Naples = 141",
   f: (s) => {
     const { best, worst } = trip(s);
     return [best.d, worst.d];

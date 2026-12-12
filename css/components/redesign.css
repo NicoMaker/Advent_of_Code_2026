@@ -1,0 +1,739 @@
+/* Redesign 2026: palette, vetro, tipografia, nav. Caricato per ultimo. */
+:root {
+  --bg: #07130f;
+  --bg2: #0f2e24;
+  --gold: #f6c453;
+  --red: #ef4b5a;
+  --tx: #eef5f0;
+  --mut: #94aea2;
+  --line: #ffffff1f;
+  --glass: color-mix(in srgb, #0e231b 72%, transparent);
+  --radius: 22px;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+}
+body {
+  background:
+    radial-gradient(1100px 600px at 15% -10%, #1a4a3a 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #3a1a2299 0%, transparent 55%),
+    var(--bg) fixed;
+  font-family: var(--font);
+}
+h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.card {
+  background: linear-gradient(180deg, #ffffff10, #ffffff04), var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 48px -28px #000, inset 0 1px 0 #ffffff1f;
+}
+.card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  background: none;
+  -webkit-text-fill-color: var(--tx);
+  color: var(--tx);
+  animation: none;
+}
+.btn {
+  background: linear-gradient(135deg, #f6c453, #ee9b4b);
+  color: #2b1d00;
+}
+.back {
+  background: #ffffff0f;
+  border: 1px solid var(--line);
+  color: var(--tx);
+}
+.step {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: 700 12px var(--font);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+.res div {
+  background: linear-gradient(180deg, #ffffff12, #ffffff05);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold);
+  border-radius: var(--radius);
+}
+.res div::after {
+  display: none;
+}
+.viz {
+  background: #00000030;
+  border-radius: 18px;
+}
+
+/* ---- barra in alto: vetro, pillole, striscia con Home ---- */
+aoc-nav {
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  margin: 0 0 14px;
+  padding: 8px 10px 4px;
+  background: color-mix(in srgb, #07130f 78%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 16px 40px -20px #000;
+}
+.nav .back.prev,
+.nav .back.next {
+  width: 44px;
+  padding: 0 !important;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  font-size: 22px;
+}
+.strip {
+  gap: 6px;
+  padding: 8px 2px 10px;
+}
+.chip2 {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #ffffff0d;
+  font: 600 14px var(--font);
+  display: grid;
+  place-items: center;
+}
+.chip2.ready {
+  background: #2d6a4f55;
+  border-color: #52b78866;
+}
+.chip2.dev {
+  background: #f6c45320;
+  border-color: #f6c45266;
+}
+.chip2.cur,
+.chip2.cur.dev,
+.chip2.cur.ready,
+.chip2.cur.wait {
+  background: linear-gradient(135deg, #f6c453, #ee9b4b);
+  color: #2b1d00;
+  border-color: transparent;
+  box-shadow: 0 8px 20px -8px #f6c453cc;
+  transform: none;
+  animation: none;
+}
+.chip2.home {
+  width: auto;
+  min-width: 44px;
+  padding: 0 12px;
+  color: var(--gold);
+  background: #f6c4531a;
+  border-color: #f6c45255;
+  margin-right: 4px;
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+.chip2.home:hover {
+  background: #f6c45233;
+}
+.stt {
+  border-radius: 999px;
+}
+
+/* ---- barra in fondo: solo precedente / successivo ---- */
+.bar.foot {
+  justify-content: space-between;
+  gap: 12px;
+}
+.foot .foot-n {
+  color: var(--mut);
+  font: 600 13px var(--font);
+}
+.foot .back {
+  min-width: 56px;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    transform: none;
+  }
+}
+
+/* ---- neve animata: due strati (dietro e davanti alle schede) ---- */
+.snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.snow.back {
+  z-index: 0;
+}
+.snow.front {
+  z-index: 8;
+  filter: blur(2.5px);
+}
+.lang .snowbtn {
+  font-size: 15px;
+  line-height: 1;
+}
+.lang .snowbtn.on {
+  background: #9be7ff;
+  color: #06222e;
+  border-color: #9be7ff;
+  box-shadow: 0 0 14px #9be7ff88;
+}
+
+/* ---- rifiniture generali ---- */
+.lang button {
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  font-family: var(--font);
+}
+.statement-dialog {
+  background: #0c1f17;
+  color: var(--tx);
+  border: 1px solid var(--line);
+}
+.bgsanta {
+  opacity: 0.05;
+  filter: blur(1px);
+}
+.hint {
+  border-radius: 12px;
+  border: 1px solid #f6c45333;
+  border-left: 3px solid var(--gold);
+}
+.frow,
+.fld input,
+.fld select,
+textarea {
+  border-radius: 14px;
+}
+.day {
+  border-width: 1px;
+}
+@supports (animation-timeline: view()) {
+  .card {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.98);
+    }
+  }
+}
+
+/* ---- musica, progresso, luce sulle schede ---- */
+aoc-music,
+aoc-ui {
+  display: block;
+}
+.lang .musicbtn {
+  font-size: 15px;
+  line-height: 1;
+}
+.lang .musicbtn.on {
+  background: var(--gold);
+  color: #2b1d00;
+  border-color: var(--gold);
+  box-shadow: 0 0 14px #f6c45388;
+}
+.prog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, #ef4b5a, #f6c453, #9be7ff);
+  box-shadow: 0 0 12px #f6c453aa;
+}
+.card,
+.res div {
+  position: relative;
+}
+.card::before,
+.res div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0), #ffffff1a, transparent 65%);
+}
+.card:hover::before,
+.res div:hover::before {
+  opacity: 1;
+}
+.day.ready {
+  box-shadow: 0 0 14px #ef4b5a88, inset 0 -4px 8px #0004;
+}
+.chip2.cur {
+  animation: chipglow 2.4s ease-in-out infinite alternate !important;
+}
+@keyframes chipglow {
+  to {
+    box-shadow: 0 10px 26px -6px #f6c453ee;
+  }
+}
+
+/* =====  ancora più bello: aurora, albero luminoso, palline lucide, tipografia  ===== */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    conic-gradient(from 200deg at 50% -20%, transparent 0 30%, #2dd4a233 38%, #7c5cff22 46%, #f6c45322 54%, transparent 62% 100%);
+  filter: blur(40px);
+  animation: aurora 22s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+@keyframes aurora {
+  to {
+    transform: translateX(6%) skewX(-6deg) scale(1.08);
+    opacity: 0.7;
+  }
+}
+main {
+  padding-top: 64px;
+}
+h1 {
+  font-size: clamp(34px, 9vw, 64px);
+  line-height: 1.05;
+  margin: 18px 0 6px;
+}
+.sub {
+  font-size: clamp(14px, 3.6vw, 17px);
+  max-width: 46ch;
+  margin: 0 auto 10px;
+}
+.legend,
+.lg {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  width: fit-content;
+  margin-inline: auto;
+}
+.nextbox {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* albero: rami con luce interna e tronco rifinito */
+.xtree {
+  transition: transform 0.25s ease-out;
+  will-change: transform;
+  filter: drop-shadow(0 30px 40px #000a);
+}
+.xtree::before {
+  content: "";
+  position: absolute;
+  inset: 8% -18% 0;
+  z-index: -1;
+  background: radial-gradient(closest-side, #f6c45324, transparent 70%);
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.45;
+    transform: scale(1.06);
+  }
+}
+.tier.t0 {
+  background: linear-gradient(180deg, #3fae78, #1c6e49);
+}
+.tier.t1 {
+  background: linear-gradient(180deg, #2f9366, #145a3b);
+}
+.tier.t2 {
+  background: linear-gradient(180deg, #247a54, #0c4029);
+}
+.xtree .trunk {
+  border-radius: 6px 6px 3px 3px;
+  box-shadow: inset 0 -8px 10px #0006;
+}
+
+/* palline-giorno: vetro lucido con riflesso */
+.day {
+  position: relative;
+  border: 1px solid #ffffff66;
+  box-shadow:
+    inset 0 -6px 10px #0005,
+    inset 0 3px 5px #fff7,
+    0 6px 14px -4px #000a,
+    0 0 12px var(--glow, #ef4b5a88);
+  text-shadow: 0 1px 2px #0008;
+}
+.day::before {
+  content: "";
+  position: absolute;
+  top: 9%;
+  left: 18%;
+  width: 34%;
+  height: 24%;
+  border-radius: 50%;
+  background: radial-gradient(#fffd, #fff0 75%);
+  transform: rotate(-30deg);
+  pointer-events: none;
+}
+.day.b3 {
+  --glow: #f6c45399;
+}
+.day.b1 {
+  --glow: #2dd4bf77;
+}
+.day.next {
+  --glow: #4cc9f0cc;
+}
+
+/* schede dei giorni */
+aoc-day .card:first-of-type h2 {
+  font-size: clamp(26px, 6.5vw, 38px);
+}
+.res b {
+  background: linear-gradient(180deg, #fff, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 4px 14px #f6c45355);
+}
+.res div:nth-child(2) b {
+  background: linear-gradient(180deg, #fff, #9be7ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 4px 14px #9be7ff55);
+}
+.btn,
+.back {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, #fff6 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.6s;
+}
+.btn:hover::after {
+  transform: translateX(120%);
+}
+.statement-open {
+  margin-top: 12px;
+}
+.chart-guide {
+  background: linear-gradient(135deg, #f6c4531a, #9be7ff10);
+  border: 1px solid var(--line);
+}
+.viz svg {
+  filter: drop-shadow(0 6px 14px #0006);
+}
+aoc-foot {
+  margin-top: 10px;
+}
+.bar.foot {
+  padding: 8px;
+  border-radius: 999px;
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+@media (max-width: 520px) {
+  main {
+    padding-top: 56px;
+  }
+  .res {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .res b {
+    font-size: clamp(22px, 7.5vw, 32px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::after,
+  .xtree::before {
+    animation: none;
+  }
+  .xtree {
+    transform: none !important;
+  }
+}
+
+/* bandiere nel selettore lingua */
+.lang button[data-l] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.flag {
+  width: 20px;
+  height: 14px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px #0006;
+  flex: 0 0 auto;
+}
+
+/* ======================  TEMA NATALIZIO + sistemazione layout  ====================== */
+:root {
+  --red: #d62839;
+  --red2: #a4161a;
+  --pine: #1b6b4a;
+  --gold: #ffd166;
+  --snow: #f4fbff;
+  --cane: repeating-linear-gradient(135deg, #d62839 0 8px, #fff 8px 16px);
+  --top: 72px;
+}
+body {
+  background:
+    radial-gradient(900px 520px at 50% -8%, #24805b 0%, transparent 62%),
+    radial-gradient(700px 420px at 0% 100%, #5a0f1a99 0%, transparent 60%),
+    radial-gradient(700px 420px at 100% 100%, #5a0f1a77 0%, transparent 60%),
+    #0a2219 fixed;
+}
+::selection {
+  background: #d62839aa;
+}
+
+/* --- ordine dei livelli: lucine in alto, lingua/musica sotto, barra giorni sotto ancora --- */
+.lang {
+  top: calc(30px + env(safe-area-inset-top, 0px));
+  right: max(10px, env(safe-area-inset-right, 0px));
+}
+main {
+  padding-top: calc(var(--top) + 8px);
+}
+aoc-nav {
+  top: calc(var(--top) + env(safe-area-inset-top, 0px));
+}
+.prog {
+  top: 22px;
+  height: 3px;
+  z-index: 13;
+  background: linear-gradient(90deg, #d62839, #ffd166, #2fbf71);
+}
+@media (min-width: 700px) {
+  main {
+    padding-top: calc(var(--top) + 18px);
+  }
+  aoc-nav {
+    top: calc(var(--top) + env(safe-area-inset-top, 0px));
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  aoc-nav {
+    position: static;
+  }
+}
+
+/* --- titoli --- */
+h1 {
+  font-family: "Mountains of Christmas", var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(180deg, #fff 0%, #ffd166 55%, #e0a32a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 3px 0 #7a0f19) drop-shadow(0 8px 18px #000a);
+}
+.card h2 {
+  font-family: "Mountains of Christmas", var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--snow);
+  -webkit-text-fill-color: var(--snow);
+}
+.step {
+  color: #ffb3ba;
+}
+
+/* --- schede: carta da regalo scura, cappuccio di neve e bastoncino di zucchero --- */
+.card {
+  background:
+    linear-gradient(180deg, #ffffff12, #ffffff03 40%),
+    color-mix(in srgb, #0e2b1f 82%, transparent);
+  border: 1px solid #ffffff26;
+  border-top: 0;
+  overflow: visible;
+  padding-top: calc(clamp(14px, 4vw, 24px) + 8px);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -1px;
+  height: 8px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--cane);
+  background-size: 22px 22px;
+  animation: cane 2.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes cane {
+  to {
+    background-position: 22px 0;
+  }
+}
+.card.visualization-card::after,
+.card.locked-page::after {
+  background: repeating-linear-gradient(135deg, #1b8a5a 0 8px, #fff 8px 16px);
+  background-size: 22px 22px;
+}
+
+/* --- pulsanti --- */
+.btn {
+  background: linear-gradient(180deg, #ef4b5a, #b61a2a);
+  color: #fff;
+  border: 1px solid #ffd16688;
+  box-shadow: 0 8px 20px -8px #d62839, inset 0 1px 0 #ffffff55;
+  text-shadow: 0 1px 2px #0006;
+}
+.back {
+  background: color-mix(in srgb, var(--pine) 38%, transparent);
+  border: 1px solid #52b78855;
+}
+.back:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--pine) 65%, transparent);
+  box-shadow: 0 8px 22px -8px #2fbf71aa;
+}
+
+/* --- barra giorni: nastro rosso/verde --- */
+aoc-nav {
+  background: color-mix(in srgb, #0a2219 84%, transparent);
+  border: 1px solid #ffffff22;
+  border-bottom: 3px solid transparent;
+  border-image: none;
+  background-clip: padding-box;
+  position: sticky;
+}
+aoc-nav::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -3px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--cane);
+  background-size: 18px 18px;
+  opacity: 0.9;
+}
+.chip2.ready {
+  background: #1b6b4a99;
+  border-color: #52b788aa;
+}
+.chip2.cur,
+.chip2.cur.dev,
+.chip2.cur.ready,
+.chip2.cur.wait {
+  background: linear-gradient(180deg, #ef4b5a, #b61a2a);
+  color: #fff;
+  border: 1px solid #ffd166;
+  box-shadow: 0 8px 20px -6px #d62839, 0 0 0 2px #ffd16688;
+}
+.chip2.home {
+  background: linear-gradient(180deg, #ef4b5a, #b61a2a);
+  color: #fff;
+  border-color: #ffd16699;
+}
+.chip2.home:hover {
+  background: linear-gradient(180deg, #ff6371, #c9202f);
+}
+
+/* --- risultati: etichette regalo --- */
+.res div {
+  border: 1px solid #ffffff26;
+  border-top: 4px solid #d62839;
+}
+.res div:nth-child(2) {
+  border-top-color: #2fbf71;
+  box-shadow: 0 16px 32px -20px #2fbf71aa;
+}
+.res div:first-child {
+  box-shadow: 0 16px 32px -20px #d62839cc;
+}
+.res b {
+  background: linear-gradient(180deg, #fff, #ffd166);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.res div:nth-child(2) b {
+  background: linear-gradient(180deg, #fff, #b9ffd2);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.hint {
+  border-left-color: #d62839;
+  background: #d628391a;
+  border-color: #d6283933;
+}
+.chart-guide {
+  background: linear-gradient(135deg, #1b6b4a33, #d6283914);
+}
+.stt.ready {
+  background: #1b6b4a88;
+}
+.statement-dialog {
+  border: 2px solid #d62839;
+  box-shadow: 0 40px 80px -30px #000, 0 0 0 4px #ffffff14;
+}
+
+/* --- albero: più rosso/oro negli addobbi --- */
+.day.b1 {
+  background: radial-gradient(circle at 30% 30%, #fff3b0, #e0a800 60%, #8a6500);
+  color: #3b2a00;
+  --glow: #ffd16699;
+}
+.day.b3 {
+  background: radial-gradient(circle at 30% 30%, #c9f7d8, #2fbf71 60%, #135f3a);
+  color: #052a17;
+  --glow: #2fbf7199;
+}
+.xtree .trunk {
+  background: linear-gradient(90deg, #4a2d18, #8b5a2b, #4a2d18);
+}
+
+/* --- neve a terra in fondo alla pagina --- */
+aoc-ui::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  z-index: 7;
+  pointer-events: none;
+  background:
+    radial-gradient(22px 16px at 22px 100%, var(--snow) 98%, transparent) 0 100% / 44px 34px repeat-x,
+    radial-gradient(30px 20px at 10px 100%, #dcefff 98%, transparent) 14px 100% / 60px 34px repeat-x;
+  filter: drop-shadow(0 -4px 10px #9be7ff33);
+  opacity: 0.95;
+}
+main {
+  padding-bottom: 90px;
+}
+aoc-lights[bottom] {
+  display: none;
+}

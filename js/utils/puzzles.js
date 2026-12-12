@@ -126,7 +126,7 @@ const trip = (s) => {
   const E = new Map(),
     C = [];
   L(s).forEach((l) => {
-    const m = l.match(/^(.+?)\s+to\s+(.+?)\s*=\s*(\d+)\s*$/i);
+    const m = l.match(/^(.+?)\s+(?:to|a)\s+(.+?)\s*=\s*(\d+)\s*$/i);
     if (!m) return;
     const a = m[1].trim(),
       b = m[2].trim();

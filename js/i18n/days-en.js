@@ -46,6 +46,6 @@ const DAYEN = {
   },
   12: {
     t: "Santa’s route",
-    d: "Each line is a leg: <code>Roma to Milano = 464</code> (km). Santa starts in any city and visits all of them exactly once (max 9 cities). <b>P1:</b> length of the shortest route. <b>P2:</b> length of the longest.",
+    d: "Each line is a leg: <code>Rome to Milan = 464</code> (km). Santa starts in any city and visits all of them exactly once (max 9 cities). <b>P1:</b> length of the shortest route. <b>P2:</b> length of the longest.",
   },
 };

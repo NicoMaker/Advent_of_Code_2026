@@ -168,11 +168,11 @@ FORMS[12] = {
   to: (s) =>
     s.rows
       .filter((r) => (r[0] || "").trim() && (r[1] || "").trim())
-      .map((r) => `${r[0].trim()} to ${r[1].trim()} = ${r[2] || 0}`)
+      .map((r) => `${r[0].trim()} ${LANG == "en" ? "to" : "a"} ${r[1].trim()} = ${r[2] || 0}`)
       .join("\n"),
   from: (t) => ({
     rows: lines(t).map((l) => {
-      const m = l.match(/^(.+?)\s+to\s+(.+?)\s*=\s*(\d+)\s*$/i);
+      const m = l.match(/^(.+?)\s+(?:to|a)\s+(.+?)\s*=\s*(\d+)\s*$/i);
       return m ? [m[1].trim(), m[2].trim(), m[3]] : ["", "", ""];
     }),
   }),
