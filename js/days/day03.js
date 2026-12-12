@@ -35,7 +35,12 @@ registerDay(3, {
         "l3",
         [
           { name: tr("p1"), pts: running(w.map(good1)), color: "#2d9d6a" },
-          { name: tr("p2"), pts: running(w.map(good2)), color: "#ffd166", dash: 1 },
+          {
+            name: tr("p2"),
+            pts: running(w.map(good2)),
+            color: "#ffd166",
+            dash: 1,
+          },
         ],
         { xt: tr("axWord") },
       )

@@ -39,10 +39,12 @@ function lineChart(S, o = {}) {
     sy = (y) => t + ih - ((y - y0) / (y1 - y0 || 1)) * ih;
   /* se i dati sono interi, niente tacche con la virgola */
   const whole = ys.every(Number.isInteger);
-  let g = Y.filter((v) => !whole || Number.isInteger(v)).map(
-    (v) =>
-      `<line class="gl" x1="${l}" x2="${W - r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${l - 5}" y="${sy(v) + 3}" text-anchor="end">${fmt(v)}</text>`,
-  ).join("");
+  let g = Y.filter((v) => !whole || Number.isInteger(v))
+    .map(
+      (v) =>
+        `<line class="gl" x1="${l}" x2="${W - r}" y1="${sy(v)}" y2="${sy(v)}"/><text x="${l - 5}" y="${sy(v) + 3}" text-anchor="end">${fmt(v)}</text>`,
+    )
+    .join("");
   g += tk(x0, x1, 4)
     .filter((v) => v >= x0 && v <= x1 && Number.isInteger(v))
     .map(
@@ -86,7 +88,11 @@ function lineChart(S, o = {}) {
 /* grafico a linee con titolo: serie, chiave del titolo, opzioni di lineChart */
 const trend = (key, S, o = {}) =>
   `<p class="note"><b>📈 ${tr(key)}</b></p>` +
-  lineChart(S, { zero: 1, leg: S.map((s, i) => [s.color || PAL[i], s.name]), ...o });
+  lineChart(S, {
+    zero: 1,
+    leg: S.map((s, i) => [s.color || PAL[i], s.name]),
+    ...o,
+  });
 /* totale progressivo: [[1, a], [2, a+b], …] */
 const running = (vals) => {
   let t = 0;

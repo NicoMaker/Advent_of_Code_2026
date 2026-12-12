@@ -33,7 +33,11 @@ registerDay(9, {
         "l9",
         [
           ["l9max", "#e63946", (r) => Math.max(...r)],
-          ["lAvg", "#ffd166", (r) => +(r.reduce((a, v) => a + v, 0) / r.length).toFixed(1)],
+          [
+            "lAvg",
+            "#ffd166",
+            (r) => +(r.reduce((a, v) => a + v, 0) / r.length).toFixed(1),
+          ],
           ["l9min", "#9be7ff", (r) => Math.min(...r)],
         ].map(([label, color, fn]) => ({
           name: tr(label),

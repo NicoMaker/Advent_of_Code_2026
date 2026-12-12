@@ -45,7 +45,11 @@ registerDay(11, {
       `<p class="note">${tr("v11", t)}</p>` +
       trend(
         "l11",
-        R.map((r, j) => ({ name: esc(r.n), color: PAL[j % PAL.length], pts: P[j] })),
+        R.map((r, j) => ({
+          name: esc(r.n),
+          color: PAL[j % PAL.length],
+          pts: P[j],
+        })),
         { xt: tr("axSec") },
       )
     );

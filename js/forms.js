@@ -168,7 +168,10 @@ FORMS[12] = {
   to: (s) =>
     s.rows
       .filter((r) => (r[0] || "").trim() && (r[1] || "").trim())
-      .map((r) => `${r[0].trim()} ${LANG == "en" ? "to" : "a"} ${r[1].trim()} = ${r[2] || 0}`)
+      .map(
+        (r) =>
+          `${r[0].trim()} ${LANG == "en" ? "to" : "a"} ${r[1].trim()} = ${r[2] || 0}`,
+      )
       .join("\n"),
   from: (t) => ({
     rows: lines(t).map((l) => {

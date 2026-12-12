@@ -35,9 +35,17 @@ customElements.define(
           { n: 70, r: [1.5, 3], v: [0.3, 0.7], a: 0.5, k: 0.4 },
           { n: 40, r: [3, 5], v: [0.7, 1.2], a: 0.7, k: 0.8 },
         ]),
-        layer("snow-front", [{ n: 9, r: [9, 17], v: [1.6, 2.6], a: 0.22, k: 1.6 }]),
+        layer("snow-front", [
+          { n: 9, r: [9, 17], v: [1.6, 2.6], a: 0.22, k: 1.6 },
+        ]),
       ];
-      let W, H, D, wind = 0, target = 0, last = 0, raf = 0;
+      let W,
+        H,
+        D,
+        wind = 0,
+        target = 0,
+        last = 0,
+        raf = 0;
       const rnd = (a, b) => a + Math.random() * (b - a);
       const resize = () => {
         D = Math.min(devicePixelRatio || 1, 2);
@@ -84,7 +92,10 @@ customElements.define(
         const dt = Math.min(t - last, 50);
         last = t;
         /* vento: brezza lenta + raffica ogni tanto + spinta dello scroll */
-        target = Math.sin(t / 5200) * 0.35 + Math.max(0, Math.sin(t / 13000)) * 0.5 + (this._px || 0);
+        target =
+          Math.sin(t / 5200) * 0.35 +
+          Math.max(0, Math.sin(t / 13000)) * 0.5 +
+          (this._px || 0);
         wind += (target - wind) * 0.02;
         draw(dt);
         raf = requestAnimationFrame(tick);

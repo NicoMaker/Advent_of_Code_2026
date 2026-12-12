@@ -23,10 +23,19 @@ registerDay(2, {
       g += `<line class="gl" x1="${i}" y1="0" x2="${i}" y2="${h}" vector-effect="non-scaling-stroke"/>`;
     for (let j = 0; j <= h; j++)
       g += `<line class="gl" x1="0" y1="${j}" x2="${w}" y2="${j}" vector-effect="non-scaling-stroke"/>`;
-    return `<svg class="ch" viewBox="0 0 ${w} ${h}">${g}<polyline points="${pts.map((p) => p[0] - a + "," + (p[1] - b)).join(" ")}" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${-a}" cy="${-b}" r=".4" fill="#2a9d8f"/><circle cx="${x - a}" cy="${y - b}" r=".4" fill="#e63946"/>${r ? `<circle cx="${r[0] - a}" cy="${r[1] - b}" r=".55" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}</svg><p class="note">${tr("v2")}</p>` + trend(
-      "l2",
-      [{ name: tr("l2dist"), pts: pts.map((p) => Math.abs(p[0]) + Math.abs(p[1])), color: "#ffd166" }],
-      { xt: tr("axStep") },
+    return (
+      `<svg class="ch" viewBox="0 0 ${w} ${h}">${g}<polyline points="${pts.map((p) => p[0] - a + "," + (p[1] - b)).join(" ")}" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${-a}" cy="${-b}" r=".4" fill="#2a9d8f"/><circle cx="${x - a}" cy="${y - b}" r=".4" fill="#e63946"/>${r ? `<circle cx="${r[0] - a}" cy="${r[1] - b}" r=".55" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}</svg><p class="note">${tr("v2")}</p>` +
+      trend(
+        "l2",
+        [
+          {
+            name: tr("l2dist"),
+            pts: pts.map((p) => Math.abs(p[0]) + Math.abs(p[1])),
+            color: "#ffd166",
+          },
+        ],
+        { xt: tr("axStep") },
+      )
     );
   },
 });

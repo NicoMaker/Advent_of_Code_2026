@@ -15,7 +15,8 @@ customElements.define(
       document.addEventListener("pointermove", (e) => {
         const t = document.querySelector(".xtree");
         if (!t || matchMedia("(hover:none)").matches) return;
-        const x = (e.clientX / innerWidth - 0.5) * 2, y = (e.clientY / innerHeight - 0.5) * 2;
+        const x = (e.clientX / innerWidth - 0.5) * 2,
+          y = (e.clientY / innerHeight - 0.5) * 2;
         t.style.transform = `perspective(900px) rotateY(${x * 5}deg) rotateX(${-y * 3}deg)`;
       });
       document.addEventListener("pointermove", (e) => {

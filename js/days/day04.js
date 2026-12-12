@@ -27,8 +27,17 @@ registerDay(4, {
       trend(
         "l4",
         [
-          { name: tr("rangeContained"), pts: running(p.map(inside)), color: "#ffd166" },
-          { name: tr("rangeOverlap"), pts: running(p.map(over)), color: "#2a9d8f", dash: 1 },
+          {
+            name: tr("rangeContained"),
+            pts: running(p.map(inside)),
+            color: "#ffd166",
+          },
+          {
+            name: tr("rangeOverlap"),
+            pts: running(p.map(over)),
+            color: "#2a9d8f",
+            dash: 1,
+          },
         ],
         { xt: tr("axPair") },
       )
